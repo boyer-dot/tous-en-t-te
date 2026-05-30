@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tous en Tête — Plan d'action 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bleu: #1a3a6e;
+    --bleu-clair: #2a5298;
+    --bleu-pale: #e8f0fc;
+    --rouge: #c0392b;
+    --rouge-pale: #fdf0ee;
+    --vert: #1a6e3a;
+    --vert-pale: #e8f6ee;
+    --orange: #b05a00;
+    --orange-pale: #fef4e8;
+    --gris: #f4f4f0;
+    --gris-bord: #d8d8d0;
+    --noir: #1a1a1a;
+    --texte: #2c2c2c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--texte);
+    background: #f9f8f4;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--bleu);
+    color: white;
+    text-align: center;
+    padding: 3rem 2rem 2.5rem;
+    border-bottom: 6px solid #c0392b;
+  }
+
+  .header-logo {
+    font-size: 52px;
+    margin-bottom: 0.5rem;
+  }
+
+  .header h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.4rem;
+  }
+
+  .header-sub {
+    font-size: 18px;
+    opacity: 0.8;
+    letter-spacing: 0.04em;
+  }
+
+  .header-date {
+    margin-top: 1rem;
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    padding: 6px 20px;
+    font-size: 16px;
+    opacity: 0.9;
+  }
+
+  /* NAVIGATION */
+  .nav {
+    background: white;
+    border-bottom: 2px solid var(--gris-bord);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .nav a {
+    display: block;
+    padding: 16px 24px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--bleu);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .nav a:hover {
+    background: var(--bleu-pale);
+    border-bottom-color: var(--bleu);
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .section + .section {
+    border-top: 2px solid var(--gris-bord);
+  }
+
+  .section-title {
+    font-family: 'Merriweather', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--bleu);
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-intro {
+    font-size: 19px;
+    color: #555;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--gris-bord);
+  }
+
+  /* ALERTE URGENCE */
+  .alerte {
+    background: var(--rouge-pale);
+    border: 3px solid var(--rouge);
+    border-radius: 16px;
+    padding: 1.8rem 2rem;
+    margin: 0 auto 2.5rem;
+    max-width: 900px;
+  }
+
+  .alerte-titre {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--rouge);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .alerte p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #5a1a1a;
+  }
+
+  /* OBJECTIF CHIFFRÉ */
+  .objectif-band {
+    background: var(--bleu);
+    color: white;
+    text-align: center;
+    padding: 2.5rem 2rem;
+  }
+
+  .objectif-band h2 {
+    font-family: 'Merriweather', serif;
+    font-size: 26px;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+  }
+
+  .montants {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .montant-carte {
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    min-width: 220px;
+    text-align: center;
+  }
+
+  .montant-euro {
+    font-size: 36px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .montant-label {
+    font-size: 16px;
+    opacity: 0.8;
+    line-height: 1.4;
+  }
+
+  .montant-total {
+    font-size: 42px;
+    font-weight: 700;
+    display: block;
+    color: #ffd700;
+    margin-bottom: 0.3rem;
+  }
+
+  /* MISSIONS */
+  .mission-bloc {
+    background: white;
+    border: 2px solid var(--gris-bord);
+    border-radius: 16px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    transition: box-shadow 0.2s;
+  }
+
+  .mission-bloc:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .mission-num {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  .n1 { background: var(--bleu); }
+  .n2 { background: #6a1a8a; }
+  .n3 { background: var(--rouge); }
+  .n4 { background: var(--vert); }
+
+  .mission-contenu {}
+
+  .mission-nom {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--noir);
+    margin-bottom: 0.3rem;
+  }
+
+  .mission-qui {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 0.8rem;
+    font-style: italic;
+  }
+
+  .mission-desc {
+    font-size: 18px;
+    color: var(--texte);
+    line-height: 1.6;
+  }
+
+  .mission-urgent {
+    display: inline-block;
+    background: var(--rouge);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 50px;
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* OUTILS */
+  .outil-groupe {
+    margin-bottom: 2rem;
+  }
+
+  .outil-groupe-titre {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #888;
+    margin-bottom: 1rem;
+  }
+
+  .outil-ligne {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: white;
+    border: 2px solid var(--gris-bord);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+
+  .outil-icone {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .outil-info { flex: 1; }
+  .outil-nom { font-weight: 600; color: var(--noir); }
+  .outil-detail { font-size: 15px; color: #777; margin-top: 2px; }
+
+  .statut {
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 50px;
+  }
+
+  .s-ok { background: var(--vert-pale); color: var(--vert); border: 2px solid var(--vert); }
+  .s-build { background: var(--orange-pale); color: var(--orange); border: 2px solid var(--orange); }
+  .s-plan { background: var(--gris); color: #888; border: 2px solid var(--gris-bord); }
+
+  /* ROADMAP */
+  .mois-bloc {
+    border-left: 6px solid var(--bleu-clair);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.2rem;
+    background: white;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .mois-bloc.actuel {
+    border-left-color: var(--rouge);
+    background: var(--rouge-pale);
+  }
+
+  .mois-label {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--bleu);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mois-bloc.actuel .mois-label { color: var(--rouge); }
+
+  .mois-taches {
+    list-style: none;
+    padding: 0;
+  }
+
+  .mois-taches li {
+    font-size: 18px;
+    padding: 4px 0;
+    color: var(--texte);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .mois-taches li::before {
+    content: '→';
+    color: var(--bleu-clair);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .mois-bloc.actuel .mois-taches li::before { color: var(--rouge); }
+
+  /* EQUIPE */
+  .equipe-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .personne {
+    background: white;
+    border: 2px solid var(--gris-bord);
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .av1 { background: var(--bleu); }
+  .av2 { background: var(--vert); }
+  .av3 { background: #8e44ad; }
+  .av4 { background: #6a1a8a; }
+  .av5 { background: #b05a00; }
+  .av6 { background: #2e86ab; }
+
+  .personne-nom {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--noir);
+  }
+
+  .personne-role {
+    font-size: 15px;
+    color: #666;
+    margin-top: 2px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--bleu);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    font-size: 16px;
+    opacity: 0.9;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    body { font-size: 18px; }
+    .header h1 { font-size: 28px; }
+    .section-title { font-size: 24px; }
+    .mission-bloc { flex-direction: column; gap: 1rem; }
+    .montants { flex-direction: column; align-items: center; }
+    .nav a { font-size: 15px; padding: 14px 16px; }
+  }
+
+  /* PRINT */
+  @media print {
+    .nav { display: none; }
+    .section { padding: 1.5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- EN-TÊTE -->
+<header class="header">
+  <div class="header-logo">🧠</div>
+  <h1>Tous en Tête</h1>
+  <div class="header-sub">Plan d'action — Lutte contre le glioblastome</div>
+  <div class="header-date">30 mai 2026</div>
+</header>
+
+<!-- NAVIGATION -->
+<nav class="nav" role="navigation" aria-label="Sections du document">
+  <a href="#mission">Notre mission</a>
+  <a href="#urgence">Urgence</a>
+  <a href="#actions">Actions</a>
+  <a href="#outils">Nos outils</a>
+  <a href="#calendrier">Calendrier</a>
+  <a href="#equipe">L'équipe</a>
+</nav>
+
+<!-- SECTION : NOTRE MISSION -->
+<section id="mission" class="section">
+  <h2 class="section-title">❤️ Notre mission</h2>
+  <p class="section-intro">Tous en Tête est une association qui réunit chercheurs, hôpitaux et donateurs pour combattre le glioblastome — la tumeur cérébrale la plus grave, encore incurable aujourd'hui.</p>
+
+  <div style="background: var(--bleu-pale); border-radius: 16px; padding: 1.8rem 2rem;">
+    <p style="font-size: 20px; color: var(--bleu); font-weight: 600; margin-bottom: 1rem;">Notre rôle est simple :</p>
+    <p style="font-size: 19px; line-height: 1.7; color: var(--texte);">
+      🔹 <strong>Lever des fonds</strong> auprès de donateurs et d'entreprises<br>
+      🔹 <strong>Les reverser directement</strong> aux équipes de recherche et aux hôpitaux<br>
+      🔹 <strong>Informer le grand public</strong> sur cette maladie trop peu connue<br>
+      🔹 <strong>Fédérer</strong> les instituts, hôpitaux et associations de patients
+    </p>
+  </div>
+</section>
+
+<!-- OBJECTIF FINANCIER -->
+<div class="objectif-band">
+  <h2>Objectif : lever 1 million d'euros pour financer 3 projets</h2>
+  <div class="montants">
+    <div class="montant-carte">
+      <span class="montant-euro">600 000 €</span>
+      <span class="montant-label">🔬 Recherche ICM × Harvard<br><small>(résistance du glioblastome)</small></span>
+    </div>
+    <div class="montant-carte">
+      <span class="montant-euro">300 000 €</span>
+      <span class="montant-label">🏥 Hôpital Pitié-Salpêtrière<br><small>(équipement chirurgical)</small></span>
+    </div>
+    <div class="montant-carte">
+      <span class="montant-euro">150 000 €</span>
+      <span class="montant-label">🧬 Gliotex<br><small>(axe de recherche ciblé)</small></span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION : URGENCE -->
+<section id="urgence" class="section">
+  <h2 class="section-title">⚠️ Point urgent</h2>
+  <p class="section-intro">Une opportunité exceptionnelle s'ouvre dans les 3 prochains mois. Il faut agir vite.</p>
+
+  <div class="alerte">
+    <div class="alerte-titre">⏰ Brevet pharmaceutique : échéance en août 2026</div>
+    <p>
+      Le Docteur Elly Chaskis a découvert qu'un médicament existant (l'Enzalutamide, utilisé contre le cancer de la prostate) fonctionne très bien contre le glioblastome dans ses recherches.<br><br>
+      <strong>Problème :</strong> Le brevet de ce médicament expire en août 2026. Après cette date, les laboratoires pharmaceutiques n'auront plus d'intérêt financier à financer un essai clinique.<br><br>
+      <strong>Notre chance :</strong> Lors d'un dîner, Elly a rencontré la Présidente d'Astellas Europe (le laboratoire concerné). Une rencontre est prévue. Il faut la convaincre de soutenir TET comme partenaire avant août.
+    </p>
+  </div>
+</section>
+
+<!-- SECTION : ACTIONS PRIORITAIRES -->
+<section id="actions" class="section">
+  <h2 class="section-title">✅ Nos 4 actions prioritaires</h2>
+  <p class="section-intro">Voici ce que l'équipe doit accomplir dans les prochaines semaines, par ordre d'importance.</p>
+
+  <div class="mission-bloc">
+    <div class="mission-num n1">1</div>
+    <div class="mission-contenu">
+      <div class="mission-nom">Choisir notre structure juridique</div>
+      <div class="mission-qui">Responsables : Mickael Petrossian + Corneliu Malciu</div>
+      <div class="mission-desc">
+        Décider si Tous en Tête devient un <strong>Fonds de dotation</strong> ou reste une <strong>Association</strong>. 
+        Cela permet d'émettre nos propres reçus fiscaux pour que les donateurs bénéficient de réductions d'impôts (IFI, impôt sur le revenu).
+      </div>
+    </div>
+  </div>
+
+  <div class="mission-bloc">
+    <div class="mission-num n2">2</div>
+    <div class="mission-contenu">
+      <div class="mission-nom">Écrire le manifeste de Tous en Tête</div>
+      <div class="mission-qui">Responsable : Pauline</div>
+      <div class="mission-desc">
+        Rédiger un texte fort qui explique qui nous sommes, ce en quoi nous croyons, et pourquoi les donateurs doivent nous faire confiance. 
+        Ce texte sera la base de toute notre communication.
+      </div>
+    </div>
+  </div>
+
+  <div class="mission-bloc">
+    <div class="mission-num n3">3</div>
+    <div class="mission-contenu">
+      <div class="mission-nom">Rencontrer Astellas Europe</div>
+      <div class="mission-qui">Responsables : Dr Elly Chaskis + Priscillia Bonnet-Lafargue</div>
+      <div class="mission-desc">
+        Relancer la Présidente d'Astellas et lui proposer de soutenir Tous en Tête comme partenaire. 
+        Lui montrer ce que cette collaboration apporterait à leur image et à la société.
+      </div>
+      <span class="mission-urgent">⚡ Avant août 2026</span>
+    </div>
+  </div>
+
+  <div class="mission-bloc">
+    <div class="mission-num n4">4</div>
+    <div class="mission-contenu">
+      <div class="mission-nom">Lancer notre outil numérique et Instagram</div>
+      <div class="mission-qui">Responsables : Vous (technique) + Belle-mère (coordination)</div>
+      <div class="mission-desc">
+        Mettre en ligne une application web qui permettra de publier facilement du contenu sur Instagram, 
+        de fournir des kits de communication aux ambassadeurs, et de diriger les visiteurs vers les pages de don.
+      </div>
+      <span style="display:inline-block; background:var(--vert); color:white; font-size:14px; font-weight:700; padding:3px 12px; border-radius:50px; margin-top:8px;">Dans 2 semaines</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION : OUTILS DISPONIBLES -->
+<section id="outils" class="section">
+  <h2 class="section-title">🛠️ Ce que nous avons aujourd'hui</h2>
+  <p class="section-intro">Voici les ressources et outils disponibles, ceux en cours de création, et ceux à venir.</p>
+
+  <div class="outil-groupe">
+    <div class="outil-groupe-titre">✅ Disponible maintenant</div>
+
+    <div class="outil-ligne">
+      <span class="outil-icone">📋</span>
+      <div class="outil-info">
+        <div class="outil-nom">Présentation complète de l'association</div>
+        <div class="outil-detail">Document PDF avec la vision, les obstacles, les objectifs et l'organisation</div>
+      </div>
+      <span class="statut s-ok">Prêt</span>
+    </div>
+
+    <div class="outil-ligne">
+      <span class="outil-icone">🎙️</span>
+      <div class="outil-info">
+        <div class="outil-nom">Enregistrements des réunions</div>
+        <div class="outil-detail">Toutes les discussions et décisions de l'équipe sont archivées</div>
+      </div>
+      <span class="statut s-ok">Prêt</span>
+    </div>
+
+    <div class="outil-ligne">
+      <span class="outil-icone">🤝</span>
+      <div class="outil-info">
+        <div class="outil-nom">Contact avec Astellas Europe</div>
+        <div class="outil-detail">Rencontre initiée lors du Cercle des Femmes — recontact à planifier</div>
+      </div>
+      <span class="statut s-ok">En cours</span>
+    </div>
+  </div>
+
+  <div class="outil-groupe">
+    <div class="outil-groupe-titre">🔨 En cours de création</div>
+
+    <div class="outil-ligne">
+      <span class="outil-icone">📱</span>
+      <div class="outil-info">
+        <div class="outil-nom">Application Instagram — "creativefair"</div>
+        <div class="outil-detail">Planifier les publications, créer des kits pour les ambassadeurs, recevoir des dons</div>
+      </div>
+      <span class="statut s-build">2 semaines</span>
+    </div>
+  </div>
+
+  <div class="outil-groupe">
+    <div class="outil-groupe-titre">📅 À construire prochainement</div>
+
+    <div class="outil-ligne">
+      <span class="outil-icone">⚖️</span>
+      <div class="outil-info">
+        <div class="outil-nom">Structure juridique autonome</div>
+        <div class="outil-detail">Pour émettre nos propres reçus fiscaux et gérer les dons en toute indépendance</div>
+      </div>
+      <span class="statut s-plan">Juin 2026</span>
+    </div>
+
+    <div class="outil-ligne">
+      <span class="outil-icone">📒</span>
+      <div class="outil-info">
+        <div class="outil-nom">Répertoire des mécènes</div>
+        <div class="outil-detail">Liste centralisée de donateurs potentiels à Paris, New York et Londres</div>
+      </div>
+      <span class="statut s-plan">Juillet 2026</span>
+    </div>
+
+    <div class="outil-ligne">
+      <span class="outil-icone">⭐</span>
+      <div class="outil-info">
+        <div class="outil-nom">Ambassadeur de marque</div>
+        <div class="outil-detail">Une personnalité connue pour donner de la visibilité à Tous en Tête</div>
+      </div>
+      <span class="statut s-plan">Septembre 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION : CALENDRIER -->
+<section id="calendrier" class="section">
+  <h2 class="section-title">🗓️ Calendrier jusqu'à fin 2026</h2>
+  <p class="section-intro">Ce que nous faisons, mois par mois.</p>
+
+  <div class="mois-bloc actuel">
+    <div class="mois-label">⭐ Juin 2026 — Maintenant</div>
+    <ul class="mois-taches">
+      <li>Choisir la structure juridique de l'association</li>
+      <li>Écrire le manifeste de marque (Pauline)</li>
+      <li>Contacter Astellas Europe — pitch RSE avant le brevet</li>
+    </ul>
+  </div>
+
+  <div class="mois-bloc">
+    <div class="mois-label">Juillet 2026</div>
+    <ul class="mois-taches">
+      <li>Lancer l'application creativefair sur Instagram</li>
+      <li>Publier le premier calendrier éditorial</li>
+      <li>Construire le répertoire des mécènes (Paris / New York / Londres)</li>
+    </ul>
+  </div>
+
+  <div class="mois-bloc">
+    <div class="mois-label">Août 2026 — Pivot médiatique</div>
+    <ul class="mois-taches">
+      <li>Lancer la campagne : <em>"Le traitement est libre — financez l'essai clinique"</em></li>
+      <li>Profiter de la chute du brevet pour alerter les médias</li>
+    </ul>
+  </div>
+
+  <div class="mois-bloc">
+    <div class="mois-label">Septembre 2026</div>
+    <ul class="mois-taches">
+      <li>Trouver et engager un ambassadeur populaire</li>
+      <li>Accélérer la communication sur les réseaux</li>
+    </ul>
+  </div>
+
+  <div class="mois-bloc">
+    <div class="mois-label">Octobre 2026</div>
+    <ul class="mois-taches">
+      <li>Organiser le premier grand événement à haut rendement</li>
+      <li>Vente aux enchères Art & Science ou dîner de prestige</li>
+    </ul>
+  </div>
+
+  <div class="mois-bloc">
+    <div class="mois-label">Novembre — Décembre 2026</div>
+    <ul class="mois-taches">
+      <li>Sprint de fin d'année : cibler les grandes fortunes et entreprises</li>
+      <li>Optimisation fiscale IFI / impôt sur le revenu pour les donateurs</li>
+      <li>Bilan 2026 et préparation de 2027</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION : ÉQUIPE -->
+<section id="equipe" class="section">
+  <h2 class="section-title">👥 L'équipe</h2>
+  <p class="section-intro">Six personnes, chacune avec un rôle précis.</p>
+
+  <div class="equipe-grille">
+    <div class="personne">
+      <div class="avatar av1">MP</div>
+      <div>
+        <div class="personne-nom">Mickael Petrossian</div>
+        <div class="personne-role">Trésorier — rigueur financière</div>
+      </div>
+    </div>
+
+    <div class="personne">
+      <div class="avatar av2">EC</div>
+      <div>
+        <div class="personne-nom">Dr Elly Chaskis</div>
+        <div class="personne-role">Médecin-chercheuse — référence scientifique</div>
+      </div>
+    </div>
+
+    <div class="personne">
+      <div class="avatar av3">PB</div>
+      <div>
+        <div class="personne-nom">Priscillia Bonnet-Lafargue</div>
+        <div class="personne-role">Réseau, communication & diplomatie</div>
+      </div>
+    </div>
+
+    <div class="personne">
+      <div class="avatar av4">PA</div>
+      <div>
+        <div class="personne-nom">Pauline</div>
+        <div class="personne-role">Manifeste & identité de marque</div>
+      </div>
+    </div>
+
+    <div class="personne">
+      <div class="avatar av5">CM</div>
+      <div>
+        <div class="personne-nom">Corneliu Malciu</div>
+        <div class="personne-role">Conseil juridique & hospitalier</div>
+      </div>
+    </div>
+
+    <div class="personne">
+      <div class="avatar av6">SE</div>
+      <div>
+        <div class="personne-nom">Secrétaire (belle-mère)</div>
+        <div class="personne-role">Coordination opérationnelle</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Tous en Tête — Association contre le glioblastome</p>
+  <p style="margin-top: 6px; font-size: 14px; opacity: 0.65;">Document interne — 30 mai 2026</p>
+</footer>
+
+</body>
+</html>
