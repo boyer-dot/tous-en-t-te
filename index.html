@@ -7,389 +7,135 @@
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bleu: #1a3a6e;
-    --bleu-clair: #2a5298;
-    --bleu-pale: #e8f0fc;
-    --rouge: #c0392b;
-    --rouge-pale: #fdf0ee;
-    --vert: #1a6e3a;
-    --vert-pale: #e8f6ee;
-    --orange: #b05a00;
-    --orange-pale: #fef4e8;
-    --violet: #5b1a8a;
-    --violet-pale: #f3eafc;
-    --gris: #f4f4f0;
-    --gris-bord: #d8d8d0;
-    --noir: #1a1a1a;
-    --texte: #2c2c2c;
+    --bleu: #1a3a6e; --bleu-clair: #2a5298; --bleu-pale: #e8f0fc;
+    --rouge: #c0392b; --rouge-pale: #fdf0ee;
+    --vert: #1a6e3a; --vert-pale: #e8f6ee;
+    --orange: #b05a00; --orange-pale: #fef4e8;
+    --violet: #5b1a8a; --violet-pale: #f3eafc;
+    --gris: #f4f4f0; --gris-bord: #d8d8d0;
+    --noir: #1a1a1a; --texte: #2c2c2c;
   }
-
   html { scroll-behavior: smooth; }
+  body { font-family: 'Source Sans 3', sans-serif; font-size: 20px; line-height: 1.7; color: var(--texte); background: #f9f8f4; }
 
-  body {
-    font-family: 'Source Sans 3', sans-serif;
-    font-size: 20px;
-    line-height: 1.7;
-    color: var(--texte);
-    background: #f9f8f4;
-  }
-
-  /* HEADER */
-  .header {
-    background: var(--bleu);
-    color: white;
-    text-align: center;
-    padding: 3rem 2rem 2.5rem;
-    border-bottom: 6px solid #c0392b;
-  }
+  .header { background: var(--bleu); color: white; text-align: center; padding: 3rem 2rem 2.5rem; border-bottom: 6px solid #c0392b; }
   .header-logo { font-size: 52px; margin-bottom: 0.5rem; }
-  .header h1 {
-    font-family: 'Merriweather', serif;
-    font-size: 38px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    margin-bottom: 0.4rem;
-  }
+  .header h1 { font-family: 'Merriweather', serif; font-size: 38px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.4rem; }
   .header-sub { font-size: 18px; opacity: 0.8; letter-spacing: 0.04em; }
-  .header-date {
-    margin-top: 1rem;
-    display: inline-block;
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 50px;
-    padding: 6px 20px;
-    font-size: 16px;
-    opacity: 0.9;
-  }
+  .header-date { margin-top: 1rem; display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 6px 20px; font-size: 16px; opacity: 0.9; }
 
-  /* NAVIGATION */
-  .nav {
-    background: white;
-    border-bottom: 2px solid var(--gris-bord);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  }
-  .nav a {
-    display: block;
-    padding: 16px 20px;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--bleu);
-    text-decoration: none;
-    border-bottom: 3px solid transparent;
-    transition: all 0.2s;
-  }
+  .nav { background: white; border-bottom: 2px solid var(--gris-bord); position: sticky; top: 0; z-index: 100; display: flex; justify-content: center; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .nav a { display: block; padding: 16px 20px; font-size: 16px; font-weight: 600; color: var(--bleu); text-decoration: none; border-bottom: 3px solid transparent; transition: all 0.2s; }
   .nav a:hover { background: var(--bleu-pale); border-bottom-color: var(--bleu); }
 
-  /* SECTIONS */
-  .section {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 3rem 2rem;
-  }
+  .section { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
   .section + .section { border-top: 2px solid var(--gris-bord); }
-  .section-title {
-    font-family: 'Merriweather', serif;
-    font-size: 30px;
-    font-weight: 700;
-    color: var(--bleu);
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .section-intro {
-    font-size: 19px;
-    color: #555;
-    margin-bottom: 2rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 2px solid var(--gris-bord);
-  }
+  .section-title { font-family: 'Merriweather', serif; font-size: 30px; font-weight: 700; color: var(--bleu); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 14px; }
+  .section-intro { font-size: 19px; color: #555; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--gris-bord); }
 
-  /* ALERTE */
-  .alerte {
-    background: var(--rouge-pale);
-    border: 3px solid var(--rouge);
-    border-radius: 16px;
-    padding: 1.8rem 2rem;
-    margin-bottom: 1.5rem;
-  }
-  .alerte-titre {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--rouge);
-    margin-bottom: 0.6rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .alerte { background: var(--rouge-pale); border: 3px solid var(--rouge); border-radius: 16px; padding: 1.8rem 2rem; margin-bottom: 1.5rem; }
+  .alerte-titre { font-size: 22px; font-weight: 700; color: var(--rouge); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 10px; }
   .alerte p { font-size: 18px; line-height: 1.7; color: #5a1a1a; }
 
-  /* OBJECTIF CHIFFRÉ */
-  .objectif-band {
-    background: var(--bleu);
-    color: white;
-    text-align: center;
-    padding: 2.5rem 2rem;
-  }
-  .objectif-band h2 {
-    font-family: 'Merriweather', serif;
-    font-size: 26px;
-    margin-bottom: 0.5rem;
-    opacity: 0.9;
-  }
-  .objectif-total {
-    font-size: 52px;
-    font-weight: 700;
-    color: #ffd700;
-    display: block;
-    margin-bottom: 1.5rem;
-  }
-  .montants {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-  }
-  .montant-carte {
-    background: rgba(255,255,255,0.12);
-    border: 2px solid rgba(255,255,255,0.25);
-    border-radius: 16px;
-    padding: 1.4rem 1.8rem;
-    min-width: 200px;
-    text-align: center;
-  }
+  .objectif-band { background: var(--bleu); color: white; text-align: center; padding: 2.5rem 2rem; }
+  .objectif-band h2 { font-family: 'Merriweather', serif; font-size: 26px; margin-bottom: 0.5rem; opacity: 0.9; }
+  .objectif-total { font-size: 52px; font-weight: 700; color: #ffd700; display: block; margin-bottom: 1.5rem; }
+  .montants { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .montant-carte { background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.25); border-radius: 16px; padding: 1.4rem 1.8rem; min-width: 200px; text-align: center; }
+  .montant-leve { background: rgba(16,185,129,0.2); border: 2px solid rgba(16,185,129,0.5); border-radius: 16px; padding: 1.4rem 1.8rem; min-width: 200px; text-align: center; }
   .montant-euro { font-size: 34px; font-weight: 700; display: block; margin-bottom: 0.3rem; }
   .montant-label { font-size: 15px; opacity: 0.8; line-height: 1.4; }
+  .montant-tag { display: inline-block; font-size: 12px; font-weight: 700; background: rgba(16,185,129,0.4); padding: 2px 10px; border-radius: 50px; margin-top: 6px; }
 
-  /* MISSIONS */
-  .mission-bloc {
-    background: white;
-    border: 2px solid var(--gris-bord);
-    border-radius: 16px;
-    padding: 1.8rem 2rem;
-    margin-bottom: 1.5rem;
-    display: flex;
-    gap: 1.5rem;
-    align-items: flex-start;
-    transition: box-shadow 0.2s;
-  }
+  .mission-bloc { background: white; border: 2px solid var(--gris-bord); border-radius: 16px; padding: 1.8rem 2rem; margin-bottom: 1.5rem; display: flex; gap: 1.5rem; align-items: flex-start; transition: box-shadow 0.2s; }
   .mission-bloc:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
-  .mission-bloc.urgente { border-color: var(--rouge); border-width: 3px; background: var(--rouge-pale); }
-
-  .mission-num {
-    width: 54px; height: 54px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 24px; font-weight: 700;
-    flex-shrink: 0; color: white;
-  }
-  .n1 { background: var(--rouge); }
-  .n2 { background: var(--bleu); }
-  .n3 { background: #6a1a8a; }
-  .n4 { background: var(--vert); }
-  .n5 { background: var(--orange); }
-
+  .mission-num { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; flex-shrink: 0; color: white; }
+  .n1 { background: var(--bleu); } .n2 { background: #6a1a8a; } .n3 { background: var(--vert); } .n4 { background: var(--orange); } .n5 { background: #b8860b; } .n6 { background: #2e86ab; }
   .mission-nom { font-size: 22px; font-weight: 700; color: var(--noir); margin-bottom: 0.3rem; }
   .mission-qui { font-size: 16px; color: #666; margin-bottom: 0.8rem; font-style: italic; }
   .mission-desc { font-size: 18px; color: var(--texte); line-height: 1.6; }
-
-  .badge {
-    display: inline-block;
-    font-size: 14px; font-weight: 700;
-    padding: 4px 14px; border-radius: 50px;
-    margin-top: 10px; margin-right: 6px;
-  }
-  .badge-rouge { background: var(--rouge); color: white; }
+  .badge { display: inline-block; font-size: 14px; font-weight: 700; padding: 4px 14px; border-radius: 50px; margin-top: 10px; margin-right: 6px; }
   .badge-vert { background: var(--vert); color: white; }
   .badge-orange { background: var(--orange); color: white; }
   .badge-bleu { background: var(--bleu); color: white; }
   .badge-violet { background: var(--violet); color: white; }
 
-  /* ÉVÉNEMENTS */
-  .event-grille {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-    margin-bottom: 2rem;
-  }
-  .event-carte {
-    background: white;
-    border: 2px solid var(--gris-bord);
-    border-radius: 14px;
-    padding: 1.3rem 1.5rem;
-    transition: box-shadow 0.2s;
-  }
+  .event-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 2rem; }
+  .event-carte { background: white; border: 2px solid var(--gris-bord); border-radius: 14px; padding: 1.3rem 1.5rem; transition: box-shadow 0.2s; }
   .event-carte:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
   .event-icone { font-size: 32px; margin-bottom: 0.5rem; }
   .event-nom { font-size: 19px; font-weight: 700; color: var(--noir); margin-bottom: 0.4rem; }
   .event-desc { font-size: 16px; color: #555; line-height: 1.5; }
 
-  .insta-bloc {
-    background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-    border-radius: 16px;
-    padding: 2rem;
-    color: white;
-    margin-top: 2rem;
-  }
-  .insta-titre {
-    font-size: 24px; font-weight: 700; margin-bottom: 1rem;
-    display: flex; align-items: center; gap: 12px;
-  }
+  .insta-bloc { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); border-radius: 16px; padding: 2rem; color: white; margin-top: 2rem; }
+  .insta-titre { font-size: 24px; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 12px; }
   .insta-liste { list-style: none; padding: 0; }
-  .insta-liste li {
-    font-size: 18px; padding: 8px 0;
-    display: flex; align-items: flex-start; gap: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.2);
-  }
+  .insta-liste li { font-size: 18px; padding: 8px 0; display: flex; align-items: flex-start; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.2); }
   .insta-liste li:last-child { border-bottom: none; }
   .insta-liste li::before { content: '▶'; flex-shrink: 0; margin-top: 2px; opacity: 0.8; }
 
-  /* OUTILS */
-  .outil-groupe { margin-bottom: 2rem; }
-  .outil-groupe-titre {
-    font-size: 16px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.1em;
-    color: #888; margin-bottom: 1rem;
-  }
-  .outil-ligne {
-    display: flex; align-items: center; gap: 16px;
-    padding: 14px 18px;
-    background: white;
-    border: 2px solid var(--gris-bord);
-    border-radius: 12px;
-    margin-bottom: 10px;
-    font-size: 18px;
-  }
-  .outil-icone { font-size: 24px; flex-shrink: 0; }
-  .outil-info { flex: 1; }
-  .outil-nom { font-weight: 600; color: var(--noir); }
-  .outil-detail { font-size: 15px; color: #777; margin-top: 2px; }
-  .statut {
-    flex-shrink: 0; font-size: 14px; font-weight: 700;
-    padding: 4px 14px; border-radius: 50px;
-  }
-  .s-ok { background: var(--vert-pale); color: var(--vert); border: 2px solid var(--vert); }
-  .s-build { background: var(--orange-pale); color: var(--orange); border: 2px solid var(--orange); }
-  .s-plan { background: var(--gris); color: #888; border: 2px solid var(--gris-bord); }
-  .s-urgent { background: var(--rouge-pale); color: var(--rouge); border: 2px solid var(--rouge); }
-
-  /* ROADMAP */
-  .mois-bloc {
-    border-left: 6px solid var(--bleu-clair);
-    padding: 1.2rem 1.5rem;
-    margin-bottom: 1.2rem;
-    background: white;
-    border-radius: 0 12px 12px 0;
-  }
+  .mois-bloc { border-left: 6px solid var(--bleu-clair); padding: 1.2rem 1.5rem; margin-bottom: 1.2rem; background: white; border-radius: 0 12px 12px 0; }
   .mois-bloc.actuel { border-left-color: var(--rouge); background: var(--rouge-pale); }
-  .mois-label {
-    font-size: 20px; font-weight: 700; color: var(--bleu);
-    margin-bottom: 0.5rem;
-    display: flex; align-items: center; gap: 10px;
-  }
+  .mois-label { font-size: 20px; font-weight: 700; color: var(--bleu); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 10px; }
   .mois-bloc.actuel .mois-label { color: var(--rouge); }
   .mois-taches { list-style: none; padding: 0; }
-  .mois-taches li {
-    font-size: 18px; padding: 4px 0; color: var(--texte);
-    display: flex; align-items: flex-start; gap: 10px;
-  }
+  .mois-taches li { font-size: 18px; padding: 4px 0; color: var(--texte); display: flex; align-items: flex-start; gap: 10px; }
   .mois-taches li::before { content: '→'; color: var(--bleu-clair); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
   .mois-bloc.actuel .mois-taches li::before { color: var(--rouge); }
   .mois-taches li.highlight { font-weight: 700; color: var(--rouge); }
   .mois-taches li.highlight::before { color: var(--rouge); }
 
-  /* EQUIPE */
-  .equipe-grille {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-  }
-  .personne {
-    background: white;
-    border: 2px solid var(--gris-bord);
-    border-radius: 14px;
-    padding: 1.2rem 1.5rem;
-    display: flex; align-items: center; gap: 14px;
-  }
+  .equipe-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .equipe-sous-titre { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #888; margin: 1.8rem 0 0.8rem; }
+  .personne { background: white; border: 2px solid var(--gris-bord); border-radius: 14px; padding: 1.2rem 1.5rem; display: flex; align-items: center; gap: 14px; }
   .personne.pivot { border-color: var(--violet); border-width: 3px; background: var(--violet-pale); }
-  .avatar {
-    width: 52px; height: 52px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px; font-weight: 700; color: white; flex-shrink: 0;
-  }
-  .av1 { background: var(--rouge); }
-  .av2 { background: var(--bleu); }
-  .av3 { background: var(--vert); }
-  .av4 { background: var(--violet); }
-  .av5 { background: var(--orange); }
-  .av6 { background: #2e86ab; }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: white; flex-shrink: 0; }
+  .av1 { background: var(--rouge); } .av2 { background: var(--bleu); } .av3 { background: var(--vert); }
+  .av4 { background: var(--violet); } .av5 { background: var(--orange); } .av6 { background: #2e86ab; }
+  .av7 { background: #c0392b; } .av8 { background: #8e44ad; } .av9 { background: #16a085; } .av10 { background: #d35400; }
   .personne-nom { font-size: 18px; font-weight: 700; color: var(--noir); }
   .personne-role { font-size: 15px; color: #666; margin-top: 2px; }
 
-  /* FOOTER */
-  footer {
-    background: var(--bleu);
-    color: white;
-    text-align: center;
-    padding: 2rem;
-    font-size: 16px;
-    opacity: 0.95;
-  }
+  footer { background: var(--bleu); color: white; text-align: center; padding: 2rem; font-size: 16px; opacity: 0.95; }
 
-  /* RESPONSIVE */
   @media (max-width: 640px) {
-    body { font-size: 18px; }
-    .header h1 { font-size: 28px; }
-    .section-title { font-size: 24px; }
-    .mission-bloc { flex-direction: column; gap: 1rem; }
-    .montants { flex-direction: column; align-items: center; }
-    .nav a { font-size: 14px; padding: 12px 14px; }
-    .objectif-total { font-size: 40px; }
+    body { font-size: 18px; } .header h1 { font-size: 28px; } .section-title { font-size: 24px; }
+    .mission-bloc { flex-direction: column; gap: 1rem; } .montants { flex-direction: column; align-items: center; }
+    .nav a { font-size: 14px; padding: 12px 14px; } .objectif-total { font-size: 40px; }
   }
 </style>
 </head>
 <body>
 
-<!-- EN-TÊTE -->
 <header class="header">
   <div class="header-logo">🧠</div>
   <h1>Tous en Tête</h1>
-  <div class="header-sub">Plan d'action — Lutte contre le glioblastome</div>
+  <div class="header-sub">Plan d'action — Lutte contre le cancer cérébral</div>
   <div class="header-date">Mis à jour le 30 mai 2026</div>
 </header>
 
-<!-- NAVIGATION -->
-<nav class="nav" role="navigation" aria-label="Sections du document">
+<nav class="nav" role="navigation">
   <a href="#mission">Notre mission</a>
-  <a href="#urgence">❓ Astellas</a>
+  <a href="#essai">Essai clinique</a>
   <a href="#actions">Actions</a>
   <a href="#evenements">Événements</a>
-  <a href="#outils">Outils</a>
   <a href="#calendrier">Calendrier</a>
   <a href="#equipe">L'équipe</a>
 </nav>
 
-<!-- SECTION : NOTRE MISSION -->
+<!-- MISSION -->
 <section id="mission" class="section">
   <h2 class="section-title">❤️ Notre mission</h2>
-  <p class="section-intro">Tous en Tête est une association qui réunit chercheurs, hôpitaux et donateurs pour combattre le glioblastome — la tumeur cérébrale la plus grave, encore incurable aujourd'hui.</p>
+  <p class="section-intro">Tous en Tête est une association qui réunit chercheurs, médecins, patients, hôpitaux et mécènes pour combattre le glioblastome — le cancer cérébral le plus grave, encore incurable aujourd'hui.</p>
 
   <div style="background: var(--bleu-pale); border-radius: 16px; padding: 1.8rem 2rem;">
     <p style="font-size: 20px; color: var(--bleu); font-weight: 600; margin-bottom: 1rem;">Notre rôle est simple :</p>
     <p style="font-size: 19px; line-height: 1.8; color: var(--texte);">
-      🔹 <strong>Lever des fonds</strong> auprès de donateurs et d'entreprises<br>
+      🔹 <strong>Lever des fonds</strong> auprès de mécènes et d'entreprises<br>
       🔹 <strong>Les reverser directement</strong> aux équipes de recherche et aux hôpitaux<br>
-      🔹 <strong>Informer le grand public</strong> sur cette maladie trop peu connue<br>
-      🔹 <strong>Fédérer</strong> les instituts, hôpitaux et associations de patients
+      🔹 <strong>Informer le grand public</strong> sur ce cancer trop peu connu<br>
+      🔹 <strong>Fédérer</strong> chercheurs, médecins et patients autour d'une même cause
     </p>
   </div>
 </section>
@@ -398,115 +144,101 @@
 <div class="objectif-band">
   <h2>Objectif de levée de fonds</h2>
   <span class="objectif-total">2 000 000 €</span>
-  <p style="font-size: 18px; opacity: 0.85; margin-bottom: 1.5rem;">Pour financer 3 projets de recherche concrets</p>
+  <p style="font-size: 18px; opacity: 0.85; margin-bottom: 1.5rem;">Pour financer des projets de recherche concrets contre le glioblastome</p>
   <div class="montants">
-    <div class="montant-carte">
-      <span class="montant-euro">600 000 €</span>
-      <span class="montant-label">🔬 Recherche ICM × Harvard<br><small>(résistance du glioblastome)</small></span>
+    <div class="montant-leve">
+      <span class="montant-euro">300 000 €</span>
+      <span class="montant-label">🏥 Hôpital Pitié-Salpêtrière<br><small>Équipement chirurgical</small></span>
+      <div><span class="montant-tag">✅ Déjà levé</span></div>
     </div>
     <div class="montant-carte">
-      <span class="montant-euro">300 000 €</span>
-      <span class="montant-label">🏥 Hôpital Pitié-Salpêtrière<br><small>(équipement chirurgical)</small></span>
+      <span class="montant-euro">50 000 €</span>
+      <span class="montant-label">🔬 Recherche ICM × Harvard<br><small>Résistance du glioblastome</small></span>
     </div>
     <div class="montant-carte">
       <span class="montant-euro">150 000 €</span>
-      <span class="montant-label">🧬 Gliotex<br><small>(axe de recherche ciblé)</small></span>
+      <span class="montant-label">🧬 Gliotex<br><small>Axe de recherche ciblé</small></span>
     </div>
     <div class="montant-carte" style="border-color: rgba(255,215,0,0.5); background: rgba(255,215,0,0.1);">
-      <span class="montant-euro" style="color: #ffd700;">950 000 €</span>
-      <span class="montant-label">⚗️ Essai clinique Enzalutamide<br><small>(projet EZT — Elly Chaskis)</small></span>
+      <span class="montant-euro" style="color: #ffd700;">1 500 000 €</span>
+      <span class="montant-label">⚗️ Essai clinique<br><small>Projet de recherche — équipe Gliotex</small></span>
     </div>
   </div>
   <p style="margin-top: 1.5rem; font-size: 15px; opacity: 0.6;">Le seuil de 2 millions est nécessaire pour rendre l'essai clinique viable financièrement.</p>
 </div>
 
-<!-- SECTION : URGENCE -->
-<section id="urgence" class="section">
-  <h2 class="section-title">❓ Un sujet en suspens — Astellas Europe</h2>
-  <p class="section-intro">Une situation scientifique prometteuse, mais dont le financement reste une question ouverte.</p>
+<!-- ESSAI CLINIQUE -->
+<section id="essai" class="section">
+  <h2 class="section-title">❓ Projet essai clinique — En suspens</h2>
+  <p class="section-intro">Une piste scientifique prometteuse, dont le financement reste une question ouverte.</p>
 
   <div style="background: var(--bleu-pale); border: 2px solid var(--bleu-clair); border-radius: 16px; padding: 1.8rem 2rem; margin-bottom: 1.5rem;">
-    <div style="font-size: 21px; font-weight: 700; color: var(--bleu); margin-bottom: 0.8rem;">🔬 La découverte scientifique</div>
+    <div style="font-size: 21px; font-weight: 700; color: var(--bleu); margin-bottom: 0.8rem;">🔬 La découverte</div>
     <p style="font-size: 18px; line-height: 1.7; color: var(--texte);">
-      Le Dr Elly Chaskis a démontré que l'<strong>Enzalutamide</strong> — un médicament existant utilisé contre le cancer de la prostate — bloque la croissance du glioblastome et réveille le système immunitaire du cerveau dans ses recherches en laboratoire.
+      L'équipe Gliotex a démontré en laboratoire qu'un médicament utilisé dans un autre cancer donne d'excellents résultats contre le glioblastome : il bloque sa croissance et réveille le système immunitaire du cerveau.
     </p>
   </div>
 
   <div class="alerte">
-    <div class="alerte-titre">⏰ Le contexte : brevet expirant en août 2026</div>
+    <div class="alerte-titre">⏰ Le contexte : un brevet qui expire en août 2026</div>
     <p>
-      Le brevet de l'Enzalutamide expire en <strong>août 2026</strong>. Une fois ce délai passé, le médicament devient générique. Les laboratoires n'auront alors plus aucun intérêt financier à financer un essai clinique sur cette molécule.<br><br>
-      Un essai clinique coûte plusieurs millions d'euros. Sans retour sur investissement possible pour l'industrie, la seule voie envisageable serait le <strong>mécénat philanthropique</strong> — mais les financements nécessaires ne sont pas encore là.
+      Le brevet de ce médicament expire en <strong>août 2026</strong>. Une fois passée cette date, il devient générique. Les laboratoires n'auront alors plus aucun intérêt financier à financer un essai clinique sur cette molécule.<br><br>
+      Un essai clinique coûte plusieurs millions d'euros. Sans retour sur investissement possible pour l'industrie, la seule voie envisageable est le <strong>mécénat philanthropique</strong> — mais les financements nécessaires ne sont pas encore là.
     </p>
   </div>
 
   <div style="background: #fef9e7; border: 2px solid #d4ac0d; border-radius: 14px; padding: 1.5rem 2rem; margin-bottom: 1.5rem;">
-    <div style="font-size: 20px; font-weight: 700; color: #7d6608; margin-bottom: 0.8rem;">🤝 Le contact avec Astellas</div>
+    <div style="font-size: 20px; font-weight: 700; color: #7d6608; margin-bottom: 0.8rem;">🤝 Un contact avec le laboratoire</div>
     <p style="font-size: 18px; color: #5a4a00; line-height: 1.7;">
-      Lors d'un dîner du Cercle des Femmes, Elly s'est retrouvée assise à côté de la <strong>Présidente d'Astellas Europe</strong> (le laboratoire qui commercialise l'Enzalutamide). Un recontact est prévu.<br><br>
-      L'idée serait de leur proposer un partenariat image et RSE — les associer à une cause médicale noble avant que leur molécule devienne un générique anonyme.
+      Un contact a été établi avec une dirigeante du laboratoire qui commercialise ce médicament, lors d'un dîner. Un recontact est prévu.<br><br>
+      L'idée serait d'explorer un partenariat image et RSE — les associer à une cause médicale noble avant que leur molécule devienne un générique anonyme.
     </p>
   </div>
 
   <div style="background: var(--violet-pale); border: 2px solid var(--violet); border-radius: 14px; padding: 1.5rem 2rem;">
     <div style="font-size: 20px; font-weight: 700; color: var(--violet); margin-bottom: 0.8rem;">❓ Les questions ouvertes</div>
     <ul style="list-style: none; padding: 0;">
-      <li style="font-size: 18px; color: #3a0a5a; padding: 8px 0; border-bottom: 1px solid rgba(91,26,138,0.15); display: flex; gap: 10px;"><span>→</span> Quand et comment relancer la Présidente d'Astellas Europe ?</li>
-      <li style="font-size: 18px; color: #3a0a5a; padding: 8px 0; border-bottom: 1px solid rgba(91,26,138,0.15); display: flex; gap: 10px;"><span>→</span> Un partenariat RSE/image serait-il envisageable de leur côté ?</li>
+      <li style="font-size: 18px; color: #3a0a5a; padding: 8px 0; border-bottom: 1px solid rgba(91,26,138,0.15); display: flex; gap: 10px;"><span>→</span> Un partenariat avec le laboratoire serait-il envisageable ?</li>
       <li style="font-size: 18px; color: #3a0a5a; padding: 8px 0; border-bottom: 1px solid rgba(91,26,138,0.15); display: flex; gap: 10px;"><span>→</span> Y a-t-il d'autres sources de financement pour l'essai clinique ?</li>
       <li style="font-size: 18px; color: #3a0a5a; padding: 8px 0; display: flex; gap: 10px;"><span>→</span> À quel horizon ce projet pourrait-il devenir financièrement possible ?</li>
     </ul>
   </div>
 </section>
 
-<!-- SECTION : ACTIONS -->
+<!-- ACTIONS -->
 <section id="actions" class="section">
-  <h2 class="section-title">✅ Nos 5 actions prioritaires</h2>
+  <h2 class="section-title">✅ Nos 6 actions prioritaires</h2>
   <p class="section-intro">Voici ce que l'équipe doit accomplir, dans l'ordre d'importance.</p>
 
-  <div class="mission-bloc" style="border-color: #d4ac0d; background: #fef9e7;">
-    <div class="mission-num n1" style="background: #b8860b;">1</div>
-    <div class="mission-contenu">
-      <div class="mission-nom">Astellas Europe — À clarifier</div>
-      <div class="mission-qui">Elly Chaskis + Priscillia Bonnet-Lafargue</div>
-      <div class="mission-desc">
-        Un contact existe avec la Présidente d'Astellas Europe. La question reste ouverte : <strong>serait-il possible d'envisager un partenariat ?</strong> Et si oui, <strong>à quel moment et sous quelle forme ?</strong> Le financement d'un essai clinique reste pour l'instant hors de portée — le sujet mérite d'être posé, sans pression.
-      </div>
-      <span class="badge" style="background: #b8860b; color: white;">❓ Question ouverte — à explorer</span>
-    </div>
-  </div>
-
   <div class="mission-bloc">
-    <div class="mission-num n2">2</div>
+    <div class="mission-num n1">1</div>
     <div class="mission-contenu">
-      <div class="mission-nom">Choisir notre structure juridique</div>
-      <div class="mission-qui">Responsable : Mickael Petrossian — Corneliu Malciu disponible si besoin</div>
+      <div class="mission-nom">Écrire le manifeste de Tous en Tête</div>
+      <div class="mission-qui">Responsable : Pauline</div>
       <div class="mission-desc">
-        Décider si Tous en Tête devient un <strong>Fonds de dotation</strong> ou reste une <strong>Association</strong>.
-        Cela permet d'émettre nos propres reçus fiscaux pour que les donateurs bénéficient de réductions d'impôts (IFI, impôt sur le revenu) — essentiel pour attirer les grands donateurs.
+        Rédiger un texte fort qui explique qui nous sommes, ce en quoi nous croyons, et pourquoi les mécènes doivent nous faire confiance. Ce texte sera la base de toute notre communication : Instagram, événements, pitchs.
       </div>
       <span class="badge badge-bleu">Juin 2026</span>
     </div>
   </div>
 
   <div class="mission-bloc">
-    <div class="mission-num n3">3</div>
+    <div class="mission-num n2">2</div>
     <div class="mission-contenu">
-      <div class="mission-nom">Écrire le manifeste de Tous en Tête</div>
-      <div class="mission-qui">Responsable : Pauline</div>
+      <div class="mission-nom">Lancer l'outil creativefair et Instagram</div>
+      <div class="mission-qui">Responsable : Vous (technique)</div>
       <div class="mission-desc">
-        Rédiger un texte fort qui explique qui nous sommes, ce en quoi nous croyons, et pourquoi les donateurs doivent nous faire confiance.
-        Ce texte sera la base de toute notre communication, sur Instagram, lors des événements, et dans les pitchs.
+        Mettre en ligne l'outil creativefair qui permettra de publier facilement du contenu sur Instagram, de fournir des kits de communication aux ambassadeurs, et de diriger les visiteurs vers les pages de don pour chacun des projets.
       </div>
-      <span class="badge badge-violet">Juin 2026</span>
+      <span class="badge badge-vert">Dans 2 semaines</span>
     </div>
   </div>
 
   <div class="mission-bloc">
-    <div class="mission-num n4">4</div>
+    <div class="mission-num n3">3</div>
     <div class="mission-contenu">
       <div class="mission-nom">Lancer événements et présences publiques</div>
-      <div class="mission-qui">Responsables : Priscillia Bonnet-Lafargue + Mickael Petrossian</div>
+      <div class="mission-qui">Responsables : Dr Elly Chaskis + Andrea Bonnet</div>
       <div class="mission-desc">
         Organiser des événements réguliers et des prises de parole en public pour créer de l'engagement, faire parler de TET et booster les dons. La préparation commence maintenant pour un premier événement début octobre.
       </div>
@@ -515,27 +247,50 @@
   </div>
 
   <div class="mission-bloc">
+    <div class="mission-num n4">4</div>
+    <div class="mission-contenu">
+      <div class="mission-nom">Mécénat</div>
+      <div class="mission-qui">Responsable : Priscillia Bonnet-Lafargue</div>
+      <div class="mission-desc">
+        Identifier, approcher et fidéliser des mécènes privés et des entreprises. TET s'appuie sur la transparence du don fléché : chaque mécène sait exactement à quel projet son argent est destiné. Construire le répertoire des mécènes à Paris et New York, et organiser les rencontres individuelles pour présenter les projets.
+      </div>
+      <span class="badge badge-violet">En continu dès juillet 2026</span>
+    </div>
+  </div>
+
+  <div class="mission-bloc">
     <div class="mission-num n5">5</div>
     <div class="mission-contenu">
-      <div class="mission-nom">Lancer l'outil creativefair et Instagram</div>
-      <div class="mission-qui">Responsables : Vous (technique) + Priscillia Bonnet-Lafargue (coordination)</div>
+      <div class="mission-nom">Projet essai clinique — Explorer les options</div>
+      <div class="mission-qui">Responsable : Dr Elly Chaskis — question ouverte</div>
       <div class="mission-desc">
-        Mettre en ligne l'outil creativefair qui permettra de publier facilement du contenu sur Instagram,
-        de fournir des kits de communication aux ambassadeurs, et de diriger les visiteurs vers les pages de don pour chacun des 3 projets.
+        Un contact a été établi avec une dirigeante du laboratoire concerné. La question reste ouverte : un partenariat serait-il envisageable ? À quel moment ? Sous quelle forme ? Le financement d'un essai clinique reste hors de portée pour l'instant — le sujet mérite d'être posé, sans pression.
       </div>
-      <span class="badge badge-vert">Dans 2 semaines</span>
+      <span class="badge" style="background: #b8860b; color: white;">❓ Question ouverte — à explorer</span>
+    </div>
+  </div>
+
+  <div class="mission-bloc">
+    <div class="mission-num n6">6</div>
+    <div class="mission-contenu">
+      <div class="mission-nom">Choisir notre structure juridique</div>
+      <div class="mission-qui">Responsable : Mickael Petrossian — Corneliu Malciu disponible si besoin</div>
+      <div class="mission-desc">
+        Décider si Tous en Tête devient un <strong>Fonds de dotation</strong> ou reste une <strong>Association</strong>. Cela permet d'émettre nos propres reçus fiscaux pour que les mécènes bénéficient de réductions d'impôts (IFI, impôt sur le revenu).
+      </div>
+      <span class="badge badge-bleu">Novembre 2026</span>
     </div>
   </div>
 </section>
 
-<!-- SECTION : ÉVÉNEMENTS & ENGAGEMENT -->
+<!-- ÉVÉNEMENTS -->
 <section id="evenements" class="section">
   <h2 class="section-title">🎉 Événements &amp; engagement</h2>
-  <p class="section-intro">Les événements sont le moteur de nos dons. Même petits, ils créent du lien, de la visibilité et font monter les compteurs. Il faut en organiser régulièrement, dès maintenant.</p>
+  <p class="section-intro">Les événements sont le moteur de nos dons. Même petits, ils créent du lien, de la visibilité et font monter les compteurs.</p>
 
   <div style="background: var(--orange-pale); border: 2px solid var(--orange); border-radius: 14px; padding: 1.4rem 1.8rem; margin-bottom: 2rem;">
     <p style="font-size: 19px; color: #5a2d00; font-weight: 600;">📅 Début des événements : octobre 2026</p>
-    <p style="font-size: 17px; color: #5a2d00; margin-top: 0.5rem;">Les premiers événements démarrent début octobre. D'ici là, juin à septembre servent à préparer : lancer Instagram, construire les contacts, et organiser la communication. Des petits événements fréquents valent mieux qu'un grand événement rare — chaque occasion est une opportunité de parler de TET, de filmer et d'inciter au don.</p>
+    <p style="font-size: 17px; color: #5a2d00; margin-top: 0.5rem;">Les premiers événements démarrent début octobre. De juin à septembre, on prépare : lancer Instagram, construire les contacts mécènes, organiser la communication. Des petits événements fréquents valent mieux qu'un grand événement rare — chaque occasion est une opportunité de parler de TET et d'inciter au don.</p>
   </div>
 
   <h3 style="font-size: 22px; font-weight: 700; color: var(--bleu); margin-bottom: 1.2rem;">Types d'événements à organiser</h3>
@@ -544,12 +299,12 @@
     <div class="event-carte">
       <div class="event-icone">🍽️</div>
       <div class="event-nom">Dîners & cocktails</div>
-      <div class="event-desc">Petits dîners privés dans des appartements ou restaurants. Elly ou Priscillia prennent la parole. On parle de la maladie, on collecte des dons.</div>
+      <div class="event-desc">Petits dîners privés dans des appartements ou restaurants. On prend la parole, on parle du cancer cérébral, on collecte des dons.</div>
     </div>
     <div class="event-carte">
       <div class="event-icone">🎤</div>
       <div class="event-nom">Prises de parole publiques</div>
-      <div class="event-desc">Elly intervient dans des clubs, des cercles, des entreprises ou des conférences pour expliquer le glioblastome et TET. Chaque conférence = nouveaux contacts.</div>
+      <div class="event-desc">Elly intervient dans des clubs, des cercles, des entreprises ou des conférences pour expliquer le glioblastome et TET. Chaque conférence = nouveaux mécènes.</div>
     </div>
     <div class="event-carte">
       <div class="event-icone">🎨</div>
@@ -569,15 +324,14 @@
     <div class="event-carte">
       <div class="event-icone">🌍</div>
       <div class="event-nom">Cocktails à l'international</div>
-      <div class="event-desc">Événements à New York et Londres pour toucher les mécènes français et internationaux de la diaspora — sur le modèle ACJ (American Club of Junior).</div>
+      <div class="event-desc">Événements à New York pour toucher les mécènes français de la diaspora — sur le modèle ACJ (American Club of Junior).</div>
     </div>
   </div>
 
-  <!-- INSTAGRAM -->
   <div class="insta-bloc">
     <div class="insta-titre">📱 Instagram — Notre vitrine quotidienne</div>
     <ul class="insta-liste">
-      <li><strong>Le "Feed d'Elly" :</strong> Elly publie régulièrement des vidéos courtes qui expliquent la maladie, les avancées, et les projets — en langage accessible. C'est le contenu le plus fort.</li>
+      <li><strong>Le "Feed d'Elly" :</strong> Elly publie régulièrement des vidéos courtes qui expliquent la maladie, les avancées et les projets — en langage accessible. C'est le contenu le plus fort.</li>
       <li><strong>Jeux et défis Instagram :</strong> Challenges, questions/réponses, sondages — pour créer de l'engagement et faire partager le contenu par un maximum de personnes.</li>
       <li><strong>Kits pour ambassadeurs :</strong> On fournit des visuels et textes "prêts à poster" pour que nos ambassadeurs puissent partager facilement le message de TET.</li>
       <li><strong>Suivi des dons en direct :</strong> Un compteur de progression visible sur le profil — "On est à X€ sur 2 000 000€". Ça donne envie de participer.</li>
@@ -586,81 +340,7 @@
   </div>
 </section>
 
-<!-- SECTION : OUTILS -->
-<section id="outils" class="section">
-  <h2 class="section-title">🛠️ Ce que nous avons aujourd'hui</h2>
-  <p class="section-intro">Ce qui est prêt, ce qui est en construction, ce qui est à venir.</p>
-
-  <div class="outil-groupe">
-    <div class="outil-groupe-titre">✅ Disponible maintenant</div>
-    <div class="outil-ligne">
-      <span class="outil-icone">📋</span>
-      <div class="outil-info">
-        <div class="outil-nom">Présentation complète de l'association</div>
-        <div class="outil-detail">Document PDF avec la vision, les obstacles, les objectifs et l'organisation</div>
-      </div>
-      <span class="statut s-ok">Prêt</span>
-    </div>
-    <div class="outil-ligne">
-      <span class="outil-icone">🎙️</span>
-      <div class="outil-info">
-        <div class="outil-nom">Enregistrements des réunions</div>
-        <div class="outil-detail">Toutes les discussions et décisions de l'équipe sont archivées</div>
-      </div>
-      <span class="statut s-ok">Prêt</span>
-    </div>
-    <div class="outil-ligne">
-      <span class="outil-icone">🤝</span>
-      <div class="outil-info">
-        <div class="outil-nom">Contact avec Astellas Europe</div>
-        <div class="outil-detail">Rencontre initiée lors du Cercle des Femmes — à explorer, sans calendrier fixé</div>
-      </div>
-      <span class="statut" style="background:#fef9e7; color:#7d6608; border: 2px solid #d4ac0d; font-size:14px; font-weight:700; padding:4px 14px; border-radius:50px;">À étudier</span>
-    </div>
-  </div>
-
-  <div class="outil-groupe">
-    <div class="outil-groupe-titre">🔨 En cours de création</div>
-    <div class="outil-ligne">
-      <span class="outil-icone">📱</span>
-      <div class="outil-info">
-        <div class="outil-nom">Outil creativefair</div>
-        <div class="outil-detail">Planifier les publications Instagram, créer des kits pour les ambassadeurs, recevoir des dons sur 3 pages dédiées</div>
-      </div>
-      <span class="statut s-build">Dans 2 semaines</span>
-    </div>
-  </div>
-
-  <div class="outil-groupe">
-    <div class="outil-groupe-titre">📅 À construire prochainement</div>
-    <div class="outil-ligne">
-      <span class="outil-icone">⚖️</span>
-      <div class="outil-info">
-        <div class="outil-nom">Structure juridique autonome</div>
-        <div class="outil-detail">Pour émettre nos propres reçus fiscaux et gérer les dons en toute indépendance</div>
-      </div>
-      <span class="statut s-plan">Juin 2026</span>
-    </div>
-    <div class="outil-ligne">
-      <span class="outil-icone">📒</span>
-      <div class="outil-info">
-        <div class="outil-nom">Répertoire des mécènes</div>
-        <div class="outil-detail">Liste centralisée de donateurs potentiels à Paris, New York et Londres</div>
-      </div>
-      <span class="statut s-plan">Juillet 2026</span>
-    </div>
-    <div class="outil-ligne">
-      <span class="outil-icone">⭐</span>
-      <div class="outil-info">
-        <div class="outil-nom">Ambassadeur de marque</div>
-        <div class="outil-detail">Une personnalité connue pour donner de la visibilité nationale à Tous en Tête</div>
-      </div>
-      <span class="statut s-plan">Septembre 2026</span>
-    </div>
-  </div>
-</section>
-
-<!-- SECTION : CALENDRIER -->
+<!-- CALENDRIER -->
 <section id="calendrier" class="section">
   <h2 class="section-title">🗓️ Calendrier jusqu'à fin 2026</h2>
   <p class="section-intro">Ce que nous faisons, mois par mois.</p>
@@ -668,19 +348,17 @@
   <div class="mois-bloc actuel">
     <div class="mois-label">⭐ Juin 2026 — Maintenant</div>
     <ul class="mois-taches">
-      <li>Explorer la possibilité d'un contact avec Astellas Europe (Elly + Priscillia)</li>
-      <li>Choisir la structure juridique de l'association</li>
       <li>Écrire le manifeste de marque (Pauline)</li>
-      <li>Premiers petits événements pour créer de la dynamique</li>
+      <li>Lancer l'outil creativefair sur Instagram</li>
+      <li>Explorer le contact avec le laboratoire (Elly)</li>
     </ul>
   </div>
 
   <div class="mois-bloc">
     <div class="mois-label">Juillet 2026</div>
     <ul class="mois-taches">
-      <li>Lancer l'outil creativefair sur Instagram</li>
       <li>Publier le premier calendrier éditorial — "Feed d'Elly"</li>
-      <li>Construire le répertoire des mécènes (Paris / New York / Londres)</li>
+      <li>Démarrer la construction du répertoire des mécènes (Paris / New York)</li>
       <li>Commencer la préparation des événements d'octobre</li>
     </ul>
   </div>
@@ -688,8 +366,8 @@
   <div class="mois-bloc">
     <div class="mois-label">Août 2026 — Pivot médiatique</div>
     <ul class="mois-taches">
-      <li class="highlight">Lancer la campagne : "Le traitement est libre — financez l'essai clinique"</li>
-      <li>Profiter de la chute du brevet pour alerter les médias et le grand public</li>
+      <li class="highlight">Lancer la campagne : "Le brevet expire — financez l'essai clinique"</li>
+      <li>Profiter de ce contexte pour alerter les médias et le grand public</li>
       <li>Jeux et défis Instagram autour de cette actualité</li>
     </ul>
   </div>
@@ -715,43 +393,82 @@
   <div class="mois-bloc">
     <div class="mois-label">Novembre — Décembre 2026</div>
     <ul class="mois-taches">
+      <li>Choisir la structure juridique définitive de TET (Mickael)</li>
       <li>Sprint de fin d'année : cibler les grandes fortunes et entreprises</li>
-      <li>Optimisation fiscale IFI / impôt sur le revenu pour les donateurs</li>
+      <li>Optimisation fiscale IFI / impôt sur le revenu pour les mécènes</li>
       <li>Bilan 2026 et préparation de 2027</li>
     </ul>
   </div>
 </section>
 
-<!-- SECTION : ÉQUIPE -->
+<!-- ÉQUIPE -->
 <section id="equipe" class="section">
   <h2 class="section-title">👥 L'équipe</h2>
-  <p class="section-intro">Six personnes, chacune avec un rôle précis.</p>
+  <p class="section-intro">Chaque personne a un rôle précis.</p>
 
+  <div class="equipe-sous-titre">🎯 Direction</div>
   <div class="equipe-grille">
-    <div class="personne urgente" style="border-color: var(--rouge); background: var(--rouge-pale);">
-      <div class="avatar" style="background: var(--rouge);">EC</div>
+    <div class="personne" style="border-color: var(--rouge); border-width: 3px; background: var(--rouge-pale);">
+      <div class="avatar av1">EC</div>
       <div>
         <div class="personne-nom">Dr Elly Chaskis</div>
-        <div class="personne-role">Médecin-chercheuse — caution scientifique · Projet EZT</div>
+        <div class="personne-role">Médecin-chercheuse — caution scientifique</div>
       </div>
     </div>
-
     <div class="personne pivot">
       <div class="avatar av4">PB</div>
       <div>
         <div class="personne-nom">Priscillia Bonnet-Lafargue</div>
-        <div class="personne-role">Secrétaire · Réseau · Communication · Diplomatie</div>
+        <div class="personne-role">Secrétaire — Mécénat & diplomatie</div>
       </div>
     </div>
-
     <div class="personne">
       <div class="avatar av2">MP</div>
       <div>
         <div class="personne-nom">Mickael Petrossian</div>
-        <div class="personne-role">Trésorier — rigueur financière & événementiel</div>
+        <div class="personne-role">Trésorier — rigueur financière</div>
       </div>
     </div>
+  </div>
 
+  <div class="equipe-sous-titre">🎪 Événements</div>
+  <div class="equipe-grille">
+    <div class="personne">
+      <div class="avatar av7">AB</div>
+      <div>
+        <div class="personne-nom">Andrea Bonnet</div>
+        <div class="personne-role">Chef de projet événements</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="equipe-sous-titre">🎨 Communication & Création</div>
+  <div class="equipe-grille">
+    <div class="personne">
+      <div class="avatar av6">VO</div>
+      <div>
+        <div class="personne-nom">Vous</div>
+        <div class="personne-role">Conception technique — outil creativefair</div>
+      </div>
+    </div>
+    <div class="personne">
+      <div class="avatar av9">AM</div>
+      <div>
+        <div class="personne-nom">Amélie</div>
+        <div class="personne-role">Direction artistique</div>
+      </div>
+    </div>
+    <div class="personne">
+      <div class="avatar av10">HE</div>
+      <div>
+        <div class="personne-nom">Hélène</div>
+        <div class="personne-role">Direction artistique</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="equipe-sous-titre">🤝 Support</div>
+  <div class="equipe-grille">
     <div class="personne">
       <div class="avatar av3">PA</div>
       <div>
@@ -759,7 +476,6 @@
         <div class="personne-role">Manifeste & identité de marque</div>
       </div>
     </div>
-
     <div class="personne">
       <div class="avatar av5">CM</div>
       <div>
@@ -767,24 +483,25 @@
         <div class="personne-role">Conseil juridique & hospitalier — disponible si besoin</div>
       </div>
     </div>
-
     <div class="personne">
-      <div class="avatar av6">VO</div>
+      <div class="avatar av8">JU</div>
       <div>
-        <div class="personne-nom">Vous</div>
-        <div class="personne-role">Conception technique — app creativefair</div>
+        <div class="personne-nom">Julia</div>
+        <div class="personne-role">Communication</div>
+      </div>
+    </div>
+    <div class="personne">
+      <div class="avatar" style="background: #27ae60;">CH</div>
+      <div>
+        <div class="personne-nom">Charlotte</div>
+        <div class="personne-role">E-commerce</div>
       </div>
     </div>
   </div>
-
-  <p style="margin-top: 1.5rem; font-size: 16px; color: #666; font-style: italic;">
-    Priscillia Bonnet-Lafargue assure la coordination opérationnelle au quotidien en tant que secrétaire de l'association.
-  </p>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <p>Tous en Tête — Association contre le glioblastome</p>
+  <p>Tous en Tête — Association contre le cancer cérébral</p>
   <p style="margin-top: 6px; font-size: 14px; opacity: 0.65;">Document interne mis à jour — 30 mai 2026</p>
 </footer>
 
